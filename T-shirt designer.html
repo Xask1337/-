@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T-Shirt Designer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { 
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+      min-height: 100vh; 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .container { max-width: 1200px; }
+    .designer-card { 
+      background: rgba(255,255,255,0.95); 
+      border-radius: 25px; 
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15); 
+      padding: 40px; 
+      margin: 20px 0; 
+      backdrop-filter: blur(10px);
+    }
+    .tshirt-container { 
+      position: relative; 
+      width: 350px; 
+      height: 420px; 
+      margin: 0 auto; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      background: linear-gradient(145deg, #f0f0f0, #ffffff);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: inset 0 10px 20px rgba(0,0,0,0.05);
+    }
+    .tshirt-img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: contain; 
+      border-radius: 15px; 
+      filter: drop-shadow(0 15px 30px rgba(0,0,0,0.2)); 
+      transition: transform 0.3s ease;
+    }
+    .tshirt-img:hover { transform: scale(1.02); }
+    .design-text { 
+      position: absolute; 
+      top: 48%; 
+      left: 50%; 
+      transform: translate(-50%, -50%); 
+      font-weight: bold; 
+      text-align: center; 
+      z-index: 10; 
+      max-width: 200px; 
+      word-wrap: break-word; 
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+    .design-image { 
+      position: absolute; 
+      top: 48%; 
+      left: 50%; 
+      transform: translate(-50%, -50%); 
+      z-index: 10; 
+      max-width: 180px; 
+      max-height: 180px; 
+      object-fit: contain; 
+      border-radius: 15px; 
+      display: none; 
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.2));
+    }
+    .color-btn { 
+      width: 45px; 
+      height: 45px; 
+      border-radius: 50%; 
+      border: 3px solid rgba(255,255,255,0.8); 
+      cursor: pointer; 
+      margin: 4px; 
+      transition: all 0.3s ease; 
+      position: relative;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .color-btn:hover { 
+      border-color: #007bff; 
+      transform: scale(1.15); 
+    }
+    .color-btn.active { 
+      border-color: #007bff; 
+      transform: scale(1.1); 
+      box-shadow: 0 0 0 3px rgba(0,123,255,0.3);
+    }
+    .color-btn::after {
+      content: '✓';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    }
+    .color-btn.active::after { opacity: 1; }
+    .size-btn { 
+      padding: 12px 20px; 
+      margin: 5px; 
+      border: 2px solid #ddd; 
+      border-radius: 25px; 
+      cursor: pointer; 
+      background: white; 
+      transition: all 0.3s ease; 
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .size-btn:hover, .size-btn.active { 
+      border-color: #667eea; 
+      background: linear-gradient(135deg, #667eea, #764ba2); 
+      color: white; 
+      transform: translateY(-2px);
+    }
+    .price { 
+      background: linear-gradient(135deg, #28a745, #20c997); 
+      color: white; 
+      padding: 15px 25px; 
+      border-radius: 25px; 
+      font-weight: bold; 
+      display: inline-block; 
+      font-size: 18px;
+      box-shadow: 0 8px 25px rgba(40,167,69,0.3);
+      animation: pulse 2s infinite;
+    }
+    .form-control, .form-range {
+      border-radius: 15px;
+      border: 2px solid #e9ecef;
+      transition: all 0.3s ease;
+    }
+    .form-control:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 0.2rem rgba(102,126,234,0.25);
+    }
+    .btn {
+      border-radius: 20px;
+      font-weight: 600;
+      padding: 10px 20px;
+      transition: all 0.3s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border: none;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #5a6fd8, #6a4190);
+      transform: translateY(-2px);
+    }
+    .btn-outline-primary {
+      border-color: #667eea;
+      color: #667eea;
+    }
+    .btn-outline-primary:hover {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-color: #667eea;
+    }
+    .btn-danger {
+      background: linear-gradient(135deg, #dc3545, #c82333);
+      border: none;
+    }
+    .btn-danger:hover {
+      background: linear-gradient(135deg, #c82333, #bd2130);
+      transform: translateY(-2px);
+    }
+    .section-title {
+      color: #495057;
+      font-weight: 700;
+      margin-bottom: 15px;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .control-section {
+      background: rgba(248,249,250,0.8);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    .preview-badge {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+      color: white;
+      border-radius: 20px;
+      padding: 5px 15px;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-4">
+    <div class="designer-card">
+      <div class="row">
+        
+        <div class="col-lg-6">
+          <div class="position-relative">
+            <h4 class="text-center mb-4 section-title">Попередній перегляд</h4>
+            <div class="preview-badge">Live Preview</div>
+            <div class="tshirt-container">
+              <img id="tshirt-img" src="https://mkarapuz.com.ua/wp-content/uploads/2019/05/muzhskaya-futbolka-belaya-1005-600x667.png" class="tshirt-img">
+              <div class="design-text" id="design-text" style="color: #000000; font-size: 28px;">Твій текст</div>
+              <img class="design-image" id="design-image" src="" alt="Дизайн">
+            </div>
+            <div class="text-center mt-4">
+              <div class="price">Ціна: <span id="price">299</span> ₴</div>
+            </div>
+          </div>
+        </div>
+        
+       
+        <div class="col-lg-6">
+          
+          <div class="control-section">
+            <label class="section-title">Тип дизайну:</label>
+            <div>
+              <button class="btn btn-primary me-2 active" id="text-mode-btn" onclick="switchMode('text')">📝 Текст</button>
+              <button class="btn btn-outline-primary" id="image-mode-btn" onclick="switchMode('image')">🖼️ Зображення</button>
+            </div>
+          </div>
+          
+         
+          <div id="text-panel">
+            <div class="control-section">
+              
+              <div class="mb-3">
+                <label class="section-title">Твій текст:</label>
+                <input type="text" class="form-control" id="text-input" value="Твій текст" onkeyup="updateText()" placeholder="Введи свій текст...">
+              </div>
+              
+              
+              <div class="mb-3">
+                <label class="section-title">Розмір тексту: <span id="font-size-value">28</span>px</label>
+                <input type="range" class="form-range" id="font-size" min="18" max="48" value="28" oninput="updateFontSize()">
+              </div>
+              
+              
+              <div class="mb-3">
+                <label class="section-title">Колір тексту:</label>
+                <div class="d-flex flex-wrap justify-content-center">
+                  <div class="color-btn active" style="background: #000000" onclick="changeTextColor('#000000')" title="Чорний"></div>
+                  <div class="color-btn" style="background: #ffffff" onclick="changeTextColor('#ffffff')" title="Білий"></div>
+                  <div class="color-btn" style="background: #ff0000" onclick="changeTextColor('#ff0000')" title="Червоний"></div>
+                  <div class="color-btn" style="background: #00ff00" onclick="changeTextColor('#00ff00')" title="Зелений"></div>
+                  <div class="color-btn" style="background: #0000ff" onclick="changeTextColor('#0000ff')" title="Синій"></div>
+                  <div class="color-btn" style="background: #ffff00" onclick="changeTextColor('#ffff00')" title="Жовтий"></div>
+                  <div class="color-btn" style="background: #ff00ff" onclick="changeTextColor('#ff00ff')" title="Рожевий"></div>
+                  <div class="color-btn" style="background: #00ffff" onclick="changeTextColor('#00ffff')" title="Блакитний"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          
+          <div id="image-panel" style="display: none;">
+            <div class="control-section">
+             
+              <div class="mb-3">
+                <label class="section-title">Завантажити фото:</label>
+                <input type="file" class="form-control" id="image-input" accept="image/*" onchange="loadImage()">
+                <small class="text-muted">📷 Підтримуються: JPG, PNG, GIF (макс. 5MB)</small>
+              </div>
+              
+              
+              <div class="mb-3" id="image-size-container" style="display: none;">
+                <label class="section-title">Розмір зображення: <span id="image-size-value">140</span>px</label>
+                <input type="range" class="form-range" id="image-size" min="80" max="200" value="140" oninput="updateImageSize()">
+              </div>
+              
+              
+              <div class="mb-3" id="remove-image-container" style="display: none;">
+                <button class="btn btn-danger" onclick="removeImage()">🗑️ Видалити зображення</button>
+              </div>
+            </div>
+          </div>
+          
+          
+          <div class="control-section">
+            <label class="section-title">Колір футболки:</label>
+            <div class="d-flex flex-wrap justify-content-center">
+              <div class="color-btn active" style="background: #ffffff" onclick="changeTshirt('https://mkarapuz.com.ua/wp-content/uploads/2019/05/muzhskaya-futbolka-belaya-1005-600x667.png')" title="Біла"></div>
+              <div class="color-btn" style="background: #000000" onclick="changeTshirt('https://mkarapuz.com.ua/wp-content/uploads/2019/05/muzhskaya-futbolka-chernaya-1006-600x667.png')" title="Чорна"></div>
+              <div class="color-btn" style="background: #dc3545" onclick="changeTshirt('https://mkarapuz.com.ua/wp-content/uploads/2019/02/muzhskaya-futbolka-krasnaya-1002-600x667.png')" title="Червона"></div>
+              <div class="color-btn" style="background: #17a2b8" onclick="changeTshirt('https://mkarapuz.com.ua/wp-content/uploads/2019/05/muzhskaya-futbolka-biryuzovaya-1016-600x667.png')" title="Бірюзова"></div>
+              <div class="color-btn" style="background: #007bff" onclick="changeTshirt('https://mkarapuz.com.ua/wp-content/uploads/2019/05/muzhskaya-futbolka-goluyuaya-1003-600x667.png')" title="Синя"></div>
+              <div class="color-btn" style="background: #28a745" onclick="changeTshirt('https://mkarapuz.com.ua/wp-content/uploads/2019/05/muzhskaya-futbolka-belaya-zelenaya-1017-600x667.png')" title="Зелена"></div>
+            </div>
+          </div>
+          
+          
+          <div class="control-section">
+            <label class="section-title">Розмір:</label>
+            <div class="text-center">
+              <span class="size-btn active" onclick="selectSize('S')">S</span>
+              <span class="size-btn" onclick="selectSize('M')">M</span>
+              <span class="size-btn" onclick="selectSize('L')">L</span>
+              <span class="size-btn" onclick="selectSize('XL')">XL</span>
+              <span class="size-btn" onclick="selectSize('XXL')">XXL</span>
+            </div>
+          </div>
+          
+          
+          <div class="text-center mt-4">
+            <button class="btn btn-success btn-lg" onclick="orderTshirt()">
+              🛒 Замовити футболку
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentSize = 'S';
+    let currentMode = 'text';
+    
+    function switchMode(mode) {
+      currentMode = mode;
+      const textPanel = document.getElementById('text-panel');
+      const imagePanel = document.getElementById('image-panel');
+      const textBtn = document.getElementById('text-mode-btn');
+      const imageBtn = document.getElementById('image-mode-btn');
+      const designText = document.getElementById('design-text');
+      const designImage = document.getElementById('design-image');
+      
+      if (mode === 'text') {
+        textPanel.style.display = 'block';
+        imagePanel.style.display = 'none';
+        textBtn.className = 'btn btn-primary me-2 active';
+        imageBtn.className = 'btn btn-outline-primary';
+        designText.style.display = 'block';
+        designImage.style.display = 'none';
+      } else {
+        textPanel.style.display = 'none';
+        imagePanel.style.display = 'block';
+        textBtn.className = 'btn btn-outline-primary me-2';
+        imageBtn.className = 'btn btn-primary active';
+        designText.style.display = 'none';
+        if (designImage.src) designImage.style.display = 'block';
+      }
+    }
+    
+    function updateText() {
+      const text = document.getElementById('text-input').value || 'Твій текст';
+      document.getElementById('design-text').textContent = text;
+    }
+    
+    function updateFontSize() {
+      const size = document.getElementById('font-size').value;
+      document.getElementById('design-text').style.fontSize = size + 'px';
+      document.getElementById('font-size-value').textContent = size;
+    }
+    
+    function changeTextColor(color) {
+      document.getElementById('design-text').style.color = color;
+      document.querySelectorAll('#text-panel .color-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+    
+    function changeTshirt(imageUrl) {
+      document.getElementById('tshirt-img').src = imageUrl;
+      document.querySelectorAll('.control-section:nth-child(3) .color-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+    
+    function selectSize(size) {
+      currentSize = size;
+      const prices = { 'S': 299, 'M': 299, 'L': 329, 'XL': 359, 'XXL': 389 };
+      document.getElementById('price').textContent = prices[size];
+      document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+    
+    function loadImage() {
+      const input = document.getElementById('image-input');
+      const file = input.files[0];
+      
+      if (file) {
+        
+        if (file.size > 5 * 1024 * 1024) {
+          alert('Файл занадто великий! Максимальний розмір: 5MB');
+          return;
+        }
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const designImage = document.getElementById('design-image');
+          designImage.src = e.target.result;
+          designImage.style.display = 'block';
+          
+          
+          document.getElementById('image-size-container').style.display = 'block';
+          document.getElementById('remove-image-container').style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+    
+    function updateImageSize() {
+      const size = document.getElementById('image-size').value;
+      const designImage = document.getElementById('design-image');
+      designImage.style.maxWidth = size + 'px';
+      designImage.style.maxHeight = size + 'px';
+      document.getElementById('image-size-value').textContent = size;
+    }
+    
+    function removeImage() {
+      const designImage = document.getElementById('design-image');
+      const imageInput = document.getElementById('image-input');
+      designImage.src = '';
+      designImage.style.display = 'none';
+      imageInput.value = '';
+      
+      
+      document.getElementById('image-size-container').style.display = 'none';
+      document.getElementById('remove-image-container').style.display = 'none';
+    }
+    
+    function orderTshirt() {
+      const text = document.getElementById('text-input').value || 'Твій текст';
+      const size = currentSize;
+      const price = document.getElementById('price').textContent;
+      
+      alert(`Дякуємо за замовлення! 
+      
+Деталі:
+• Текст: "${text}"
+• Розмір: ${size}
+• Ціна: ${price} ₴
+
+Ми зв'яжемося з вами найближчим часом!`);
+    }
+  </script>
+</body>
+</html>
